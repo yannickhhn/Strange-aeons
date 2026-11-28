@@ -51,4 +51,8 @@ First, I am going to set up sailor objects. I was thinking of drawing them but h
 
 ![Sailor points pulsing in red around R'lyeh and the shrines](journal-images/sailors-red.png)
 
-Next, I will be thinking of the realisation of the clock. Initially, it was (all this with artistic ambitions) meant to be stars orbiting rlyeh and aligning when its time. First of all its kinda hard to set a trajectory on a circle, but also I have to keep rotating the stars each seconds. I will see if that is possible (circle math function) but in the meantime I will explore other less analog options. 
+Next, I will be thinking of the realisation of the clock. Initially, it was (all this with artistic ambitions) meant to be stars orbiting rlyeh and aligning when its time. First of all its kinda hard to set a trajectory on a circle, but also I have to keep rotating the stars each seconds. I will see if that is possible (circle math function) but in the meantime I will explore other less analog options.
+
+
+## 28<sup>th</sup> November 2026
+I have thought about the rotating clock. I've explored some ways in which I can do it, and I realized that a pixel timer would be really dull. Like, I really like to go on the artistic side, so I decided to go on the rotating clock. However, it's not rotating, it's more like it just starts and moves along the grid I already have in place. And then a differently colored grid. I hope that this is something realizable, honestly. I don't know, I feel like it's a little bit ambitious, but at least it's something I can build so far. 
