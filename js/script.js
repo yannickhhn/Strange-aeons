@@ -16,6 +16,18 @@
 * Variable initialisation
 * 
 */
+
+//constants 
+
+const REACH = 120;     // how far the entity bends the grid
+const STRENGTH = 60;   // how strong the pull is
+const DURATION = 60000;
+const CLOCKSTARS = [
+    { radius: 125, turns: 0.5 },  // starts half a turn away
+    { radius: 150, turns: 0.25 }, // a quarter turn away
+    { radius: 175, turns: -0.4 }, // negative comes from the other side
+]
+//simple variables 
 let cthulu;
 let entity = {
     //movement and placement.
@@ -29,13 +41,14 @@ let entity = {
     //size
     size: 40,
 }
-const REACH = 120;     // how far the entity bends the grid
-const STRENGTH = 60;   // how strong the pull is
+
 let shrine;
 let shrines =[];
 let sailor;
 let sailors = [];
-
+let star1;
+let star2;
+let startTime;
 
 //--------------------------------------------------------------------------------------------------------
 /**
@@ -48,9 +61,12 @@ async function setup() {
     placeSailors()
     imageMode(CENTER)
     noSmooth()
-     cthulu = await loadImage('./assets/images/cthulu.png')
-     shrine = await loadImage('./assets/images/shrine.png')}
-
+    cthulu = await loadImage('./assets/images/cthulu.png')
+    shrine = await loadImage('./assets/images/shrine.png')
+    star1 = await loadImage('./assets/images/star1.png')
+    star2 = await loadImage('./assets/images/star2.png')
+    startTime = millis() 
+}
 //---------------------------------------------------------------------------------------------------------
 /**
  * Draws everything
@@ -71,6 +87,11 @@ function draw() {
 
     //sailors 
     drawSailors()
+
+    //clock
+    drawStarClock();
+    
+    
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------
@@ -310,4 +331,54 @@ function placeSailors(){
 
         sailors.push(s);
     }
+}
+
+//--------------------------------------------------------------------------------
+
+/**
+ * Clock attempt (help)
+ * 
+ * 
+ */
+function drawStarClock(){
+    let align = constrain((millis() - startTime)/DURATION, 0,1);
+
+    // stars alignment line
+    push()
+    noFill()
+    strokeWeight(1)
+    stroke(255,60)
+    bentLine(width/2,height/2-125,width/2,height/2-175)
+    pop()
+
+    for (let star of CLOCKSTARS){
+        let angle = lerp(star.turns*TWO_PI,0,align);
+
+        //the trail
+        if (abs(angle)>0.01){
+            push()
+            noFill()
+            stroke('white')
+            strokeWeight(3)
+            let start = -HALF_PI + min(angle,0)
+            let stop = -HALF_PI + max(angle,0)
+            arc(width/2,height/2,star.radius*2,star.radius*2,start,stop)
+            pop()
+        }
+
+        push()
+        translate(width/2,height/2) //makes the center to (0,0)
+        rotate(angle) // turns the canvas 
+        translate(0,-star.radius)
+        rotate(-angle) //keeps star upright
+        drawStar(0,0);
+        pop()
+    }
+
+    return align === 1 // when the stars align (aka GAME OVER )
+}
+
+function drawStar(x,y){
+    fill('red')
+    circle(x,y,20,20)
 }
