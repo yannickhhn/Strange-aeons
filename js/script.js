@@ -359,7 +359,7 @@ function drawStarClock(){
             push()
             noFill()
             stroke('white')
-            strokeWeight(3)
+            strokeWeight(2)
             let start = -HALF_PI + min(angle,0)
             let stop = -HALF_PI + max(angle,0)
             arc(width/2,height/2,star.radius*2,star.radius*2,start,stop)
@@ -379,6 +379,5 @@ function drawStarClock(){
 }
 
 function drawStar(x,y){
-    fill('red')
-    circle(x,y,20,20)
+    image(star2, x,y,40,40)
 }
