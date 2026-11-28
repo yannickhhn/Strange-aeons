@@ -328,6 +328,10 @@ function placeSailors(){
         if (dist(s.x,s.y,width/2,height/2) < 150){
             continue;
         }
+        //not inside rlyeh or the clock
+        if (dist(s.x,s.y,width/2,height/2) < 220){
+            continue;
+        }
 
         sailors.push(s);
     }
@@ -371,13 +375,13 @@ function drawStarClock(){
         rotate(angle) // turns the canvas 
         translate(0,-star.radius)
         rotate(-angle) //keeps star upright
-        drawStar(0,0);
+        drawStar(0,0,(star.radius*0.25));//different size stars
         pop()
     }
 
     return align === 1 // when the stars align (aka GAME OVER )
 }
 
-function drawStar(x,y){
-    image(star2, x,y,40,40)
+function drawStar(x,y,z){
+    image(star2, x,y,z,z)
 }

@@ -58,3 +58,10 @@ Next, I will be thinking of the realisation of the clock. Initially, it was (all
 I have thought about the rotating clock. I've explored some ways in which I can do it, and I realized that a pixel timer would be really dull. Like, I really like to go on the artistic side, so I decided to go on the rotating clock. However, it's not rotating, it's more like it just starts and moves along the grid I already have in place. And then a differently colored grid. I hope that this is something realizable, honestly. I don't know, I feel like it's a little bit ambitious, but at least it's something I can build so far. 
 
 Honestly after trying few things, it didn't turn out to be as bad. A log of gemoetry and translation, and lerp, and it was set to be done. It wasnt that hard to set the trailing of the stars "invisible", i just had to play along the arc and the positions of each stars. Next I will implement DrawStar with the actual star and not just the placeholders. I also imported the new Assets. YAY!
+
+The clock now looks like this: 
+
+![Star clock: three stars sliding along their rings around R'lyeh, with trails up to where they align](journal-images/star-clock.png)
+
+I dont like the idea of having my sailors within that star clock. It looked very disorganized. I changed the sailors a bit by adding another dist check. For now I deciding to either go ahead with the finishing screen or the core mechanics oof the game. The simpler the easier maybe.
+
