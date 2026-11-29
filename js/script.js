@@ -54,6 +54,8 @@ let sanityBar;
 let pixelFont;
 let startTime;
 let gameOverTime = null;
+let sanity = 400;
+
 //--------------------------------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -94,6 +96,9 @@ function draw() {
 
     //sailors 
     drawSailors()
+
+    //sanity bar
+    drawBar(sanity)
 
     //clock
     if (drawStarClock() && gameOverTime===null){
@@ -441,4 +446,19 @@ function drawDarkness(){
             pop()
         }
     }
+}
+
+//-------------------------------------------------------------------------------------
+/**
+ * 
+ * Sanity bar functions 
+ */
+function drawBar(sanity){
+    image(sanityBar, 5* width/6,height/12,400,40)
+    push()
+    rectMode(CENTER)
+    fill('white')
+    noStroke()
+    rect(5* width/6,height/12,sanity,40)
+    pop()
 }
