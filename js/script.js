@@ -27,6 +27,7 @@ const CLOCKSTARS = [
     { radius: 150, turns: 0.25 }, // a quarter turn away
     { radius: 175, turns: -0.4 }, // negative comes from the other side
 ]
+const PIXEL = 20;
 //simple variables 
 let cthulu;
 let entity = {
@@ -48,8 +49,10 @@ let sailor;
 let sailors = [];
 let star1;
 let star2;
+let gameOver;
+let pixelFont;
 let startTime;
-
+let gameOverTime = null;
 //--------------------------------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -65,7 +68,9 @@ async function setup() {
     shrine = await loadImage('./assets/images/shrine.png')
     star1 = await loadImage('./assets/images/star1.png')
     star2 = await loadImage('./assets/images/star2.png')
-    startTime = millis() 
+    gameOver = await loadImage('./assets/images/game-over.png')
+    pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
+    startTime = millis()
 }
 //---------------------------------------------------------------------------------------------------------
 /**
@@ -89,7 +94,14 @@ function draw() {
     drawSailors()
 
     //clock
-    drawStarClock();
+    if (drawStarClock() && gameOverTime===null){
+        gameOverTime = millis()
+    }
+
+    //gameover darkness
+    if (gameOverTime !== null){
+        drawDarkness();
+    }
     
     
 }
@@ -384,4 +396,47 @@ function drawStarClock(){
 
 function drawStar(x,y,z){
     image(star2, x,y,z,z)
+}
+
+//--------------------------------------------------------------------------
+/**
+ * 
+ * Draws darkness
+ */
+
+function drawDarkness(){
+    //grows 150px/s from the middle
+    let t = (millis()-gameOverTime)/1000;
+    let radius = t*dist(0,0,width/2,height/2);
+
+    push()
+    noStroke()
+    fill('black')
+    for(let x = 0;x<width;x+=PIXEL){
+        for (let y=0;y<height;y+=PIXEL){
+            let d = dist(x+PIXEL/2,y+PIXEL/2, width/2,height/2)
+            if (d<radius){
+                rect(x,y,PIXEL,PIXEL);
+            }
+        }
+    }
+    pop()
+
+    if (t>=1){
+        //game over 
+        image (gameOver, width/2,height/3,gameOver.width/2,gameOver.height/2);
+
+        //text below, one second after the image
+        if (t >= 2){
+            push()
+            textFont(pixelFont)
+            textSize(24)
+            textAlign(CENTER, TOP)
+            fill('white')
+            noStroke()
+            text("The stars aligned before you reached R'lyeh.\nThe sailors still remember his call, and Cthulhu has risen.",
+                width/2, height/3 + 140)
+            pop()
+        }
+    }
 }

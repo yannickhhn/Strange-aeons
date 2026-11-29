@@ -65,5 +65,9 @@ The clock now looks like this:
 
 I dont like the idea of having my sailors within that star clock. It looked very disorganized. I changed the sailors a bit by adding another dist check. For now I deciding to either go ahead with the finishing screen or the core mechanics oof the game. The simpler the easier maybe.
 
-I decided to go ahead with the finishing screen first. once the stars align, I was thinking darkness would spread from rlyeh and a "Game over" screen would show up, and some messages. The smaller text is pixelify, to which the license is attached under fonts. 
+I decided to go ahead with the finishing screen first. once the stars align, I was thinking darkness would spread from rlyeh and a "Game over" screen would show up, and some messages. The smaller text is pixelify, to which the license is attached under fonts. For the background, I figured a nice animation would be cooler than a raw screen switch. therefore i implemented drawDarkness(). I had to strech a bit for the font. I havent really explored font import in any of my past prototypes so it's a learning process to google back and forth to see what was the right way to import and use Fonts in p5js. 
+
+The gameover screen now looks like this !
+
+![Game over screen: the pixel "GAME OVER" image with the losing message in Pixelify Sans underneath](journal-images/game-over-screen.png) 
 
