@@ -375,7 +375,7 @@ function drawStarClock(){
             push()
             noFill()
             stroke('white')
-            strokeWeight(2)
+            strokeWeight(0.1)
             let start = -HALF_PI + min(angle,0)
             let stop = -HALF_PI + max(angle,0)
             arc(width/2,height/2,star.radius*2,star.radius*2,start,stop)
@@ -401,7 +401,7 @@ function drawStar(x,y,z){
 //--------------------------------------------------------------------------
 /**
  * 
- * Draws darkness
+ * Draws darkness and gameover screen.
  */
 
 function drawDarkness(){
