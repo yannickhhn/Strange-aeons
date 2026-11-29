@@ -65,3 +65,5 @@ The clock now looks like this:
 
 I dont like the idea of having my sailors within that star clock. It looked very disorganized. I changed the sailors a bit by adding another dist check. For now I deciding to either go ahead with the finishing screen or the core mechanics oof the game. The simpler the easier maybe.
 
+I decided to go ahead with the finishing screen first. once the stars align, I was thinking darkness would spread from rlyeh and a "Game over" screen would show up, and some messages. The smaller text is pixelify, to which the license is attached under fonts. 
+

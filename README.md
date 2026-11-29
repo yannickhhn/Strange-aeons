@@ -64,7 +64,8 @@ The game should feel quiet, cold and uncertain. The player starts with no explan
 
 ## Attribution
 
-- All visuals and other assets are original and made by me.
+- All visual assets are original and made by me.
+- Font: [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), © 2021 The Pixelify Sans Project Authors, under the SIL Open Font License 1.1. The full license is in [assets/fonts/OFL.txt](assets/fonts/OFL.txt).
 - This project uses [p5.js](https://p5js.org).
 - The story and quotes come from *The Call of Cthulhu* by H.P. Lovecraft (1928), which is in the public domain. Text from Project Gutenberg: https://www.gutenberg.org/ebooks/68283
 - The feeling of nothingness and the monolith were inspired by the game *Dawnfolk*.
