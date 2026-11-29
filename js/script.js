@@ -50,6 +50,7 @@ let sailors = [];
 let star1;
 let star2;
 let gameOver;
+let sanityBar;
 let pixelFont;
 let startTime;
 let gameOverTime = null;
@@ -69,6 +70,7 @@ async function setup() {
     star1 = await loadImage('./assets/images/star1.png')
     star2 = await loadImage('./assets/images/star2.png')
     gameOver = await loadImage('./assets/images/game-over.png')
+    sanityBar = await loadImage('./assets/images/sanity-bar.png')
     pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
     startTime = millis()
 }

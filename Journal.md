@@ -72,3 +72,5 @@ The gameover screen now looks like this !
 ![Game over screen: the pixel "GAME OVER" image with the losing message in Pixelify Sans underneath](journal-images/game-over-screen.png) 
 
 Next I will be going through the game logic itself : carrying the sailors, sanity check, win conditions etc. 
+
+First, I would like to start with a sanity bar. It will be a simple bar with a crusty red background, and there will be a global variable that holds it every time. 
