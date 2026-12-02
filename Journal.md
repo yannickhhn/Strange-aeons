@@ -74,3 +74,12 @@ The gameover screen now looks like this !
 Next I will be going through the game logic itself : carrying the sailors, sanity check, win conditions etc. 
 
 First, I would like to start with a sanity bar. It will be a simple bar with a crusty red background, and there will be a global variable that holds it every time. 
+
+
+
+## 2<sup>nd</sup> December 2026
+
+![Grabbed sailors following each other in a line behind the entity](journal-images/sailors-grabbed.png)
+
+So I kinda left that one for later and decided to go ahead with the grab for todays demo. turns out it was just two functions. I remember when I did one of my prototype (I think the kite one), it took me so long. This just demonstrates how much I have learned in this class and how much progress we've made so far that some codes now feels easier than it was when we first encountered it. 
+ 

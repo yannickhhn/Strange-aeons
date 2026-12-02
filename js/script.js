@@ -55,6 +55,7 @@ let pixelFont;
 let startTime;
 let gameOverTime = null;
 let sanity = 400;
+let grabbed = [entity]
 
 //--------------------------------------------------------------------------------------------------------
 /**
@@ -97,6 +98,10 @@ function draw() {
     //sailors 
     drawSailors()
 
+    //grab sailors 
+    grab(sailors)
+    moveGrabbed(grabbed)
+
     //sanity bar
     drawBar(sanity)
 
@@ -109,6 +114,8 @@ function draw() {
     if (gameOverTime !== null){
         drawDarkness();
     }
+
+    
     
     
 }
@@ -461,4 +468,26 @@ function drawBar(sanity){
     noStroke()
     rect(5* width/6,height/12,sanity,40)
     pop()
+}
+
+
+//--------------------------------------------------------------------------------------------------
+/**
+ * The grab functions that takes the sailor 
+ */
+
+function grab(sailors){
+    for (let sailor of sailors) {
+        let reach = dist(entity.x,entity.y,sailor.x,sailor.y)
+        if (reach< 50 && grabbed.length<=6  && !grabbed.includes(sailor)){
+            grabbed.push(sailor)
+        }
+    }
+}
+
+function moveGrabbed(grabbed,flex=0.25){
+    for (let i=1;i<grabbed.length;i++){ 
+        grabbed[i].x = lerp(grabbed[i].x, grabbed[i-1].x,flex);
+        grabbed[i].y = lerp(grabbed[i].y, grabbed[i-1].y,flex);
+    }
 }
