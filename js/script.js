@@ -41,6 +41,7 @@ let entity = {
 
     //size
     size: 40,
+    sanity : 400
 }
 
 let shrine;
@@ -54,7 +55,6 @@ let sanityBar;
 let pixelFont;
 let startTime;
 let gameOverTime = null;
-let sanity = 400;
 let grabbed = [entity]
 
 //--------------------------------------------------------------------------------------------------------
@@ -103,7 +103,10 @@ function draw() {
     moveGrabbed(grabbed)
 
     //sanity bar
-    drawBar(sanity)
+    drawBar(entity.sanity)
+
+    //sanity reset at shrine
+    reset(grabbed,shrines)
 
     //clock
     if (drawStarClock() && gameOverTime===null){
@@ -111,10 +114,9 @@ function draw() {
     }
 
     //gameover darkness
-    if (gameOverTime !== null){
+    if (gameOverTime !== null || entity.sanity <= 0){
         drawDarkness();
     }
-
     
     
     
@@ -347,8 +349,10 @@ function placeSailors(){
             x: random(50,width-50),
             y: random(50,height-50),
             size: random(8,20),
-            angle: random(TWO_PI)
+            angle: random(TWO_PI),
+            
         };
+        s.sanityfactor = s.size/160
 
         //not inside rlyeh
         if (dist(s.x,s.y,width/2,height/2) < 150){
@@ -463,10 +467,9 @@ function drawDarkness(){
 function drawBar(sanity){
     image(sanityBar, 5* width/6,height/12,400,40)
     push()
-    rectMode(CENTER)
     fill('white')
     noStroke()
-    rect(5* width/6,height/12,sanity,40)
+    rect(5* width/6-200,height/12-20,sanity,40)
     pop()
 }
 
@@ -489,5 +492,33 @@ function moveGrabbed(grabbed,flex=0.25){
     for (let i=1;i<grabbed.length;i++){ 
         grabbed[i].x = lerp(grabbed[i].x, grabbed[i-1].x,flex);
         grabbed[i].y = lerp(grabbed[i].y, grabbed[i-1].y,flex);
+        entity.sanity -= grabbed[i].sanityfactor;
+        entity.sanity = max(entity.sanity, 0);
     }
+}
+
+
+//----------------------------------------------------------------------------------------------------
+/**
+ * 
+ * Memory resets
+ */
+function reset(grabbed,shrines){
+    for (let shrine of shrines){
+        let shrineDistance = dist(entity.x,entity.y,shrine.x,shrine.y)
+        if (shrineDistance<50 && keyPressed()){
+            for (let i = 1; i < grabbed.length; i++){
+                sailors.splice(sailors.indexOf(grabbed[i]), 1);
+            }
+            grabbed.length = 1;
+            entity.sanity = 400;
+            console.log (grabbed.length)
+        }
+    }
+    
+}
+
+function keyPressed(){
+    if (key ==='Enter')
+        return true;
 }
