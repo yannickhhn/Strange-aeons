@@ -42,14 +42,14 @@ I was also thinking of doing a story narrative before the entire screen loads, s
 
 A quick reality check with coding just made me realize how complicated it is to make the process of randomizing shrine position because i wanted every shrine to be on the intersections of grids (perfectionist much?). I tried to see if its easier to just randomize their position while taking that requirement off. I could just use random() over a fixed array of shrines to place them randomly, and then a few constrains to keep them far away from each other or away from the middle / for the starting point of the entity. So far, it looks like this: 
 
-![Shrines placed at random positions around R'lyeh](journal-images/shrines-random.png)
+![Shrines](journal-images/shrines-random.png)
 
 Next, I was placing oscillating point for sailors to save. The initial idea was to spread them across the board, and once the entity touches them (say dist()), they follow the entity like a kite. I'm debating on whether i should add limits of entities you can grab, whether by code and physical limit (ughh so dull) or by sanity limit (the more entity i have the faster my sanity decreases >:D ) These are all ideas until I dip myself in the code so ugh I hope they're not too ambitious. 
 
 First, I am going to set up sailor objects. I was thinking of drawing them but honestly they can just be oscillating circles. like a filled circle and a ring around them that changes in size. Also, I am thinking about the time complexity of this thing if I have a fixed array of 40 sailors across a large monitor screen that i have to loop through. A dynamically resized number of sailors??? TBD. Enlightnment: the more a sailor stays active, the more chance it has to create more sailors around it. Kind of like the Don't Look Up Game. So turns out, the brainstorming said the sailor reduces my sanity, and when sanity is low, part of the hallucination is to see more dots than there are (spoiler alert). Maybe I implement hallucinations in a different array so that it shows up but doesnt act as actual sailor. this way, my code doesnt have to check and recheck everytime my entity interacts with them. So far, I have added the entities and this is how it looks like : 
 
 
-![Sailor points pulsing in red around R'lyeh and the shrines](journal-images/sailors-red.png)
+![Sailor points](journal-images/sailors-red.png)
 
 Next, I will be thinking of the realisation of the clock. Initially, it was (all this with artistic ambitions) meant to be stars orbiting rlyeh and aligning when its time. First of all its kinda hard to set a trajectory on a circle, but also I have to keep rotating the stars each seconds. I will see if that is possible (circle math function) but in the meantime I will explore other less analog options.
 
@@ -61,7 +61,7 @@ Honestly after trying few things, it didn't turn out to be as bad. A log of gemo
 
 The clock now looks like this: 
 
-![Star clock: three stars sliding along their rings around R'lyeh, with trails up to where they align](journal-images/star-clock.png)
+![Star clock](journal-images/star-clock.png)
 
 I dont like the idea of having my sailors within that star clock. It looked very disorganized. I changed the sailors a bit by adding another dist check. For now I deciding to either go ahead with the finishing screen or the core mechanics oof the game. The simpler the easier maybe.
 
@@ -69,7 +69,7 @@ I decided to go ahead with the finishing screen first. once the stars align, I w
 
 The gameover screen now looks like this !
 
-![Game over screen: the pixel "GAME OVER" image with the losing message in Pixelify Sans underneath](journal-images/game-over-screen.png) 
+![Game over screen](journal-images/game-over-screen.png) 
 
 Next I will be going through the game logic itself : carrying the sailors, sanity check, win conditions etc. 
 
@@ -79,7 +79,7 @@ First, I would like to start with a sanity bar. It will be a simple bar with a c
 
 ## 2<sup>nd</sup> December 2026
 
-![Grabbed sailors following each other in a line behind the entity](journal-images/sailors-grabbed.png)
+![Image](journal-images/sailors-grabbed.png)
 
 So I kinda left that one for later and decided to go ahead with the grab for todays demo. turns out it was just two functions. I remember when I did one of my prototype (I think the kite one), it took me so long. This just demonstrates how much I have learned in this class and how much progress we've made so far that some codes now feels easier than it was when we first encountered it. 
  
@@ -91,8 +91,15 @@ Then the shrines. When you're close to a shrine and press Enter, the sailors you
  
 ## 4<sup>th</sup> December 2026
 
+![Full map](journal-images/map-overview.png)
+
 I've had the presentation last wednesday and I've seen so many amazing presentations that might have influenced my ideas for the rest of this project. First, I completely forgot that we did a data challenge in class (maybe because we haven't had prototypes on it). I want to create a small "visual-novel" type of introduction at the start before the game begins to give a bit of context to players. The input is fixed and a JSON file will be used. I was also thinking of making a small dialogue box everytime the memory shrine is visited. 
 
 Feedback: a friend told me it would be much more trickier and purposeful to make the memory shrines one time use, so that the player can't use the same ones that are the most convenients. I think I'd take that in and implement the logic that shrines would disappear after beign visited.
+After careful plays and consideration, I realized that i can purify at the shrines without having my trail full. This means if the shrine disappear to early, i won't be able to purify everyone. shrines stays as they are. 
 
-Whoops I almost forgot the low sanity effect (oops)
+In the meantime, I worked on the sink() function that allows me to sink rlyeh and trigger the win condition. for now they are boolean, as I was focusing more on the visuals than the game logic for today. Next sunday I will probably move the sanity bar to the left, vertically, implement the intro dialogues, implement hallucination effects, and fix some logics here and there. I am done for today though. sorry for the dull journal entry i always forget to submit screenshots. nothing has changed much visually just to reassure you.
+
+![R'lyeh sinking](journal-images/rlyeh-sinking.png)
+
+![After the win](journal-images/rlyeh-sunk.png)
