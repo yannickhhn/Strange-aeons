@@ -12,13 +12,10 @@
 
 
 /*
-*
 * Variable initialisation
-* 
 */
 
 //constants 
-
 const REACH = 120;     // how far the entity bends the grid
 const STRENGTH = 60;   // how strong the pull is
 const DURATION = 60000;
@@ -43,7 +40,6 @@ let entity = {
     size: 40,
     sanity : 400
 }
-
 let shrine;
 let shrines =[];
 let sailor;
@@ -56,8 +52,8 @@ let pixelFont;
 let startTime;
 let gameOverTime = null;
 let grabbed = [entity]
-
-//--------------------------------------------------------------------------------------------------------
+let rlyehAlpha = 255
+//----------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
 */
@@ -77,23 +73,25 @@ async function setup() {
     pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
     startTime = millis()
 }
-//---------------------------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
 /**
  * Draws everything
 */
 function draw() {
+    //var
+     if (sink()) rlyehAlpha = max(rlyehAlpha-2,0)
     //Draws the background 
     background('black')
     starsBg()
-    grid()
-    rlyeh()
+    grid(rlyehAlpha)
+    rlyeh(rlyehAlpha)
 
     //Entity Related behavior
     keyEntity()
     drawEntity()
 
     //shrines
-    drawShrine()
+    drawShrine(rlyehAlpha)
 
     //sailors 
     drawSailors()
@@ -108,8 +106,12 @@ function draw() {
     //sanity reset at shrine
     reset(grabbed,shrines)
 
+    //sinking function and win, doesnt return anything yet
+    sink()
+    win()
+
     //clock
-    if (drawStarClock() && gameOverTime===null){
+    if (drawStarClock(rlyehAlpha) && gameOverTime===null){
         gameOverTime = millis()
     }
 
@@ -122,9 +124,8 @@ function draw() {
     
 }
 
-//-----------------------------------------------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------------
 /**
- * 
  * Entity Functions
 */
 function drawEntity(){
@@ -132,7 +133,6 @@ function drawEntity(){
     noStroke()
     circle(entity.x,entity.y,entity.size,entity.size)
 }
-
 //moves the entity with the keyboard
 function keyEntity(){
     if (keyIsDown('d') || keyIsDown(RIGHT_ARROW)){
@@ -148,7 +148,6 @@ function keyEntity(){
         moveEntity(0,-5);
     }
 }
-
 //move entity
 function moveEntity(x,y){
     entity.x +=x;
@@ -158,20 +157,14 @@ function moveEntity(x,y){
     entity.y = constrain(entity.y, entity.size / 2, height - entity.size / 2);
 }
 
-
-
-/*------------------------------------------------------------------------------------------------------------------
-
+/*-----------------------------------------------------------------------------------
 /*
- * 
  * Background functions 
- * 
 */
-
 // Function for the pole grid
-function grid(){
+function grid(alpha){
     //two horizontal and vertical lines
-    stroke('grey')
+    stroke(128,128,128,alpha)
     strokeWeight(0.5)
     noFill()
     bentLine(0,height/2,width,height/2)//horizontal
@@ -197,25 +190,25 @@ function starsBg(){
     //same seed every frame so the stars don't move
     randomSeed(42)
     noStroke()
-    fill('white')
+    fill(255,255,255)
     for (let i=0; i<400; i++) {
         circle(random(width),random(height),2)
     }
 }
-
 //function for R'lyeh and cthulu 
-function rlyeh(){
-    fill('black')
-    stroke('white')
+function rlyeh(alpha){
+    fill(0,0,0,alpha)
+    stroke(255,255,255,alpha)
     circle(width/2,height/2,200,200)
     strokeWeight(1)
     circle(width/2,height/2,170,170)
     strokeWeight(2)
     circle(width/2,height/2,130,130)
     imageMode(CENTER)
+    tint(255,alpha)
     image(cthulu,width/2,height/2-5,120,120)
+    noTint()
 }
-
 //function to bend the map according to the entity test helper 
 function bend(x, y) {
     //distance between the point and the entity
@@ -242,7 +235,6 @@ function bend(x, y) {
         y: y + (dy / d) * pull
     };
 }
-
 //  Bents the line of the grids helprt again
 function bentLine(x1, y1, x2, y2) {
     let steps = dist(x1, y1, x2, y2) / 5
@@ -254,7 +246,6 @@ function bentLine(x1, y1, x2, y2) {
     }
     endShape()
 }
-
 // bents the circle helper again
 function bentCircle(size) {
     let r = size / 2
@@ -266,18 +257,17 @@ function bentCircle(size) {
     endShape(CLOSE)
 }
 
-/*-----------------------------------------------------------------------------------------------------------------
+/*-----------------------------------------------------------------------------------
 /*
 * Shrine functions
-*
 */
-
-function drawShrine(){
+function drawShrine(alpha){
     for (let s of shrines){
+        tint(255,alpha)
         image(shrine,s.x,s.y);
+        noTint()
     }
 }
-
 //function that loops over the array to place each shrine one by one on random pos
 function placeShrines(){
 
@@ -317,10 +307,9 @@ function placeShrines(){
 
 }
 
-
+//---------------------------------------------------------------------------------
 /**
  * Sailors functions 
- * 
  */
 //draws sailor 
 function drawSailors(){
@@ -368,20 +357,17 @@ function placeSailors(){
 }
 
 //--------------------------------------------------------------------------------
-
 /**
  * Clock attempt (help)
- * 
- * 
  */
-function drawStarClock(){
+function drawStarClock(alpha){
     let align = constrain((millis() - startTime)/DURATION, 0,1);
 
     // stars alignment line
     push()
     noFill()
     strokeWeight(1)
-    stroke(255,60)
+    stroke(255, alpha*60/255)
     bentLine(width/2,height/2-125,width/2,height/2-175)
     pop()
 
@@ -392,7 +378,7 @@ function drawStarClock(){
         if (abs(angle)>0.01){
             push()
             noFill()
-            stroke('white')
+            stroke(255,255,255,alpha)
             strokeWeight(0.1)
             let start = -HALF_PI + min(angle,0)
             let stop = -HALF_PI + max(angle,0)
@@ -418,7 +404,6 @@ function drawStar(x,y,z){
 
 //--------------------------------------------------------------------------
 /**
- * 
  * Draws darkness and gameover screen.
  */
 
@@ -459,9 +444,8 @@ function drawDarkness(){
     }
 }
 
-//-------------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
 /**
- * 
  * Sanity bar functions 
  */
 function drawBar(sanity){
@@ -473,8 +457,7 @@ function drawBar(sanity){
     pop()
 }
 
-
-//--------------------------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------
 /**
  * The grab functions that takes the sailor 
  */
@@ -498,9 +481,8 @@ function moveGrabbed(grabbed,flex=0.25){
 }
 
 
-//----------------------------------------------------------------------------------------------------
+//----------------------------------------------------------------------------------
 /**
- * 
  * Memory resets
  */
 function reset(grabbed,shrines){
@@ -512,8 +494,26 @@ function reset(grabbed,shrines){
             }
             grabbed.length = 1;
             entity.sanity = 400;
-            console.log (grabbed.length)
         }
     }
     
+}
+
+//-----------------------------------------------------------------------------------
+/**
+ * Win condition and scene 
+ */
+
+function sink(){
+    let CLOSE = dist(entity.x,entity.y, width/2,height/2)
+    if ( (sailors.length===0) && (gameOverTime === null) && (CLOSE<100) && keyIsDown(ENTER) && entity.sanity!= 0){
+        console.log('true')
+        return true;
+    } 
+}
+
+function win(){
+    if (rlyehAlpha === 0){
+        return true;
+    }
 }
