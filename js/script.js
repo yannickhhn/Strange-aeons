@@ -506,7 +506,7 @@ function moveGrabbed(grabbed,flex=0.25){
 function reset(grabbed,shrines){
     for (let shrine of shrines){
         let shrineDistance = dist(entity.x,entity.y,shrine.x,shrine.y)
-        if (shrineDistance<50 && keyPressed()){
+        if (shrineDistance<50 && keyIsDown(ENTER)){
             for (let i = 1; i < grabbed.length; i++){
                 sailors.splice(sailors.indexOf(grabbed[i]), 1);
             }
@@ -516,9 +516,4 @@ function reset(grabbed,shrines){
         }
     }
     
-}
-
-function keyPressed(){
-    if (key ==='Enter')
-        return true;
 }
