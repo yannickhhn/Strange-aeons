@@ -1,13 +1,20 @@
 {
     "intro":[
-
+        "I do not know my name",
+        "I do not know this place",
+        "But I know the stars are wrong",
+        "The sailors are dreaming of something they should not",
+        "The rings, The stars, The song from the center",
+        "I have walked this before. I am sure of it",
+        "I am sure of nothing else...."
     ],
-    "memory-1":"",
-    "memory-2":"",
-    "memory-3":"",
-    "memory-4":"",
-    "memory-5":"",
-    "memory-6":"",
-    "win":""
+    "win": [
+        "I still don't know my name",
+        "I still don't know this place",
+        "But I know I've done this before",
+        "I put him there, not for the first time",
+        "He's sleeping again",
+        "I'm sure of it, but I'm sure of nothing else"
+    ]
 
 }

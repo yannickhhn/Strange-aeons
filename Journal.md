@@ -94,3 +94,5 @@ Then the shrines. When you're close to a shrine and press Enter, the sailors you
 I've had the presentation last wednesday and I've seen so many amazing presentations that might have influenced my ideas for the rest of this project. First, I completely forgot that we did a data challenge in class (maybe because we haven't had prototypes on it). I want to create a small "visual-novel" type of introduction at the start before the game begins to give a bit of context to players. The input is fixed and a JSON file will be used. I was also thinking of making a small dialogue box everytime the memory shrine is visited. 
 
 Feedback: a friend told me it would be much more trickier and purposeful to make the memory shrines one time use, so that the player can't use the same ones that are the most convenients. I think I'd take that in and implement the logic that shrines would disappear after beign visited.
+
+Whoops I almost forgot the low sanity effect (oops)
