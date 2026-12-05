@@ -89,3 +89,8 @@ For the sailors, I went with the sanity limit idea instead of a hard limit (well
 
 Then the shrines. When you're close to a shrine and press Enter, the sailors you're carrying forget the call. They get deleted from the sailors array, the trail gets cleared, and your sanity goes back to full. I had a few bugs on the way, like using pop() which deleted a random sailor at the end of the array instead of the one I grabbed, and the sailors getting grabbed again right after because they were still right behind me. Deleting them with splice() fixed both.
  
+## 4<sup>th</sup> December 2026
+
+I've had the presentation last wednesday and I've seen so many amazing presentations that might have influenced my ideas for the rest of this project. First, I completely forgot that we did a data challenge in class (maybe because we haven't had prototypes on it). I want to create a small "visual-novel" type of introduction at the start before the game begins to give a bit of context to players. The input is fixed and a JSON file will be used. I was also thinking of making a small dialogue box everytime the memory shrine is visited. 
+
+Feedback: a friend told me it would be much more trickier and purposeful to make the memory shrines one time use, so that the player can't use the same ones that are the most convenients. I think I'd take that in and implement the logic that shrines would disappear after beign visited.
