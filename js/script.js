@@ -351,6 +351,10 @@ function placeSailors(){
         if (dist(s.x,s.y,width/2,height/2) < 220){
             continue;
         }
+        //not behind the sanity bar
+        if (s.x <150 && abs(s.y - height/2) <250){
+            continue;
+        }
 
         sailors.push(s);
     }
@@ -449,11 +453,13 @@ function drawDarkness(){
  * Sanity bar functions 
  */
 function drawBar(sanity){
-    image(sanityBar, 5* width/6,height/12,400,40)
     push()
+    translate (30,height/2)
+    rotate(-HALF_PI)
+    image(sanityBar, 0,0,400,40)
     fill('white')
     noStroke()
-    rect(5* width/6-200,height/12-20,sanity,40)
+    rect(-200,-20,sanity,40)
     pop()
 }
 
