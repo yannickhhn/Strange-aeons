@@ -369,7 +369,7 @@ function placeSailors(){
 }
 
 function placeFakeSailors(){
-    if (entity.sanity <300 && fakeSailors.length <10 && random() <0.05){
+    if (entity.sanity <300 && fakeSailors.length <10 && random() <0.02){
         fakeSailors.push({
             x: random(50,width-50),
             y: random (50,height -50),
@@ -478,7 +478,7 @@ function drawBar(sanity){
     image(sanityBar, 0,0,height/2,width*0.015)
     fill('white')
     noStroke()
-    rect(-height/4,-width*130,sanity/400*height*0.5,width*0.015)
+    rect(-height/4,-width/130,sanity/400*height*0.5,width*0.015)
     pop()
 }
 function sanityDrain(){
@@ -525,7 +525,6 @@ function reset(grabbed,shrines){
             }
             grabbed.length = 1;
             entity.sanity = 400;
-            fakeSailors =[]
         }
     }
     
