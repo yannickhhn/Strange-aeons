@@ -49,13 +49,14 @@ let star2;
 let gameOver;
 let sanityBar;
 let pixelFont;
-let startTime;
+let startTime = null;
 let gameOverTime = null;
 let grabbed = [entity]
 let rlyehAlpha = 255
 let fakeSailors = []
 let story;
 let dialogueLine = 0;
+
 //----------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -75,7 +76,6 @@ async function setup() {
     sanityBar = await loadImage('./assets/images/sanity-bar.png')
     pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
     story = await loadJSON('./data/story.json')
-    startTime = millis()
 
 }
 //----------------------------------------------------------------------------
@@ -83,6 +83,14 @@ async function setup() {
  * Draws everything
 */
 function draw() {
+    // intro 
+    if (startTime === null){
+        background('black')
+        
+        drawDialogue(story.intro)
+        return
+    }
+
     //var
      if (sink()) rlyehAlpha = max(rlyehAlpha-2,0)
     //Draws the background 
@@ -135,7 +143,14 @@ function draw() {
         drawDarkness();
     }
     
-    
+    //draws a black rectangle
+    if (millis() - startTime < 1000){
+    push()
+    noStroke()
+    fill(0, map(millis() - startTime, 0, 1000, 255, 0))
+    rect(0, 0, width, height)
+    pop()
+}
     
 }
 
@@ -596,4 +611,11 @@ function drawDialogue(lines){
 //next line 
 function keyPressed(){
     if (win() && key === ENTER) dialogueLine++
+    if (startTime === null && key === ENTER){
+        dialogueLine++
+        if (dialogueLine >= story.intro.length){
+            startTime = millis()
+            dialogueLine = 0
+        }
+    }
 }
