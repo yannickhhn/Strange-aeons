@@ -103,3 +103,11 @@ In the meantime, I worked on the sink() function that allows me to sink rlyeh an
 ![R'lyeh sinking](journal-images/rlyeh-sinking.png)
 
 ![After the win](journal-images/rlyeh-sunk.png)
+
+I've implemented almost everything of this game today. The dialogues, the hallucinations, and the game over entries. I think I'm pretty proud of what I have achieved so far. 
+It took very long, but to reflect a bit on the way, I think I have achieved mostly what my initial intentions were. Obviously I've had to cut back here and there (inclucing the limitations of the shrine input) or the island shapes. 
+I am hoping that this game is an enjoyable experience for whoever played it, and I am extremely proud to make this as my first ever playable game. 
+Actually super grateful for everything I have learned so far, I can't wait to build other things using p5js. 
+
+Here are some of the screens 
+

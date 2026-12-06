@@ -50,6 +50,7 @@ let gameOver;
 let sanityBar;
 let ring;
 let pixelFont;
+let introTime = null;
 let startTime = null;
 let gameOverTime = null;
 let grabbed = [entity]
@@ -85,11 +86,41 @@ async function setup() {
  * Draws everything
 */
 function draw() {
-    // intro 
+    // cover page
+    if (introTime === null){
+        background('black')
+        push()
+        textFont(pixelFont)
+        textAlign(CENTER, CENTER)
+            push()
+            fill('red')
+            noStroke()
+            textSize(100)
+            text('STRANGE AEONS', width/2, height/3)
+            pop()
+        fill('grey')
+        textSize(18)
+        text('WASD to move\nENTER to interact or sink.', width/2, height/2)
+        textSize(15)
+        text('Creative Computation Project\n Yannick Hantaniaina\nFall 2026', width/2, height/5*4)
+        pop()
+        return
+    }
+
+    // intro
     if (startTime === null){
         background('black')
-        
+
         drawDialogue(story.intro)
+
+        //fades in from the cover page
+        if (millis() - introTime < 1000){
+            push()
+            noStroke()
+            fill(0, map(millis() - introTime, 0, 1000, 255, 0))
+            rect(0, 0, width, height)
+            pop()
+        }
         return
     }
 
@@ -616,7 +647,10 @@ function drawDialogue(lines){
 //next line 
 function keyPressed(){
     if (win() && key === ENTER) dialogueLine++
-    if (startTime === null && key === ENTER){
+    if (introTime === null && key === ENTER){
+        introTime = millis()
+    }
+    else if (startTime === null && key === ENTER){
         dialogueLine++
         if (dialogueLine >= story.intro.length){
             startTime = millis()
