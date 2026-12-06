@@ -15,6 +15,16 @@
         "I put him there, not for the first time",
         "He's sleeping again",
         "I'm sure of it, but I'm sure of nothing else"
-    ]
+    ],
 
+    "timeOut": [
+        "The stars aligned before you reached R'lyeh",
+        "The sailors still remember his call",
+        "Cthulhu has risen."
+    ],
+
+    "insane" : [
+        "Your mind slipped beneath the waves.",
+        "The call was louder than you."
+    ]
 }
