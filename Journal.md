@@ -1,4 +1,4 @@
-## 18<sup>th</sup> November 2026 
+## Week 1: 18<sup>th</sup> to 24<sup>th</sup> November 2026
 I started this project while I was kind of in the mood for some cosmic horror. My first idea was an entity with no memory that protects people from Cthulhu's call. It's a bodiless entity that saves sailors and keeps the priest locked in its tomb.
 
 After reading the whole book for the first time, I changed the sailors into cultists, because in the story they're the ones actually worshipping him. So saving them didn't really make sense anymore, and now the game makes them forget instead. A few smaller things changed kind of the same way.
@@ -13,8 +13,6 @@ The idea had gotten pretty ambitious, so I removed the islands. The map is now a
 
 ![Earlier map sketch with islands](journal-images/map-islands.jpg)
 
-
-## 21<sup>st</sup> November 2026
 After about 2 weeks of sketching and just coming up with the idea and reading the materials that I thought were necessary for starting this project, I felt like I was kind of falling behind, where people already started doing their prototypes and their final projects, but I was just really fixated on how realistic my game is and how achievable it is, or even how good the idea was. So the past few days I started coding, and even though I'm not really fixated on the end idea yet, I think that coding really helps me be familiar with the scope that I'm working with. So I think it's a really good decision for me to start coding right now, so that I know at what speed I'm actually working through this, and which aspects I think are more meaningful in building the project as well as playing it.
 
 I started coding the background. It's not something that has to do with the changes that I'm super conflicted with right now, so I think it's a good start. I did a canvas the size of the window, with a black background and a starry background as well. It's supposed to be an ocean, but I think it would help me locate my entity at that time. And then in the process of brainstorming, I also did some pixel art just to be productive enough and not leave some stuff last minute. So I did Cthulhu, which I put in the middle within R'lyeh, and a grid that kind of looks like a pole. And then that was it until a few days ago.
@@ -34,7 +32,7 @@ I think this is one of my most creative decisions in the code so far, outside of
 ![The grid warping around the entity in the top left](journal-images/grid-bend-entity.png)
 
 
-## 25<sup>th</sup> November 2026
+## Week 2: 25<sup>th</sup> November to 1<sup>st</sup> December 2026
 Today I'm going to work on the shrines. I am thinking of making them appear randomly in different places every game, according to certain rules. I wanted it so that the game is always playable even after you've finished a round, and so you can play it over and over and over again. That's just a way for me to apply game design strategies to this.
 
 
@@ -53,8 +51,6 @@ First, I am going to set up sailor objects. I was thinking of drawing them but h
 
 Next, I will be thinking of the realisation of the clock. Initially, it was (all this with artistic ambitions) meant to be stars orbiting rlyeh and aligning when its time. First of all its kinda hard to set a trajectory on a circle, but also I have to keep rotating the stars each seconds. I will see if that is possible (circle math function) but in the meantime I will explore other less analog options.
 
-
-## 28<sup>th</sup> November 2026
 I have thought about the rotating clock. I've explored some ways in which I can do it, and I realized that a pixel timer would be really dull. Like, I really like to go on the artistic side, so I decided to go on the rotating clock. However, it's not rotating, it's more like it just starts and moves along the grid I already have in place. And then a differently colored grid. I hope that this is something realizable, honestly. I don't know, I feel like it's a little bit ambitious, but at least it's something I can build so far. 
 
 Honestly after trying few things, it didn't turn out to be as bad. A log of gemoetry and translation, and lerp, and it was set to be done. It wasnt that hard to set the trailing of the stars "invisible", i just had to play along the arc and the positions of each stars. Next I will implement DrawStar with the actual star and not just the placeholders. I also imported the new Assets. YAY!
@@ -77,7 +73,7 @@ First, I would like to start with a sanity bar. It will be a simple bar with a c
 
 
 
-## 2<sup>nd</sup> December 2026
+## Week 3: 2<sup>nd</sup> to 8<sup>th</sup> December 2026
 
 ![Image](journal-images/sailors-grabbed.png)
 
@@ -89,8 +85,6 @@ For the sailors, I went with the sanity limit idea instead of a hard limit (well
 
 Then the shrines. When you're close to a shrine and press Enter, the sailors you're carrying forget the call. They get deleted from the sailors array, the trail gets cleared, and your sanity goes back to full. I had a few bugs on the way, like using pop() which deleted a random sailor at the end of the array instead of the one I grabbed, and the sailors getting grabbed again right after because they were still right behind me. Deleting them with splice() fixed both.
  
-## 4<sup>th</sup> December 2026
-
 ![Full map](journal-images/map-overview.png)
 
 I've had the presentation last wednesday and I've seen so many amazing presentations that might have influenced my ideas for the rest of this project. First, I completely forgot that we did a data challenge in class (maybe because we haven't had prototypes on it). I want to create a small "visual-novel" type of introduction at the start before the game begins to give a bit of context to players. The input is fixed and a JSON file will be used. I was also thinking of making a small dialogue box everytime the memory shrine is visited. 
@@ -100,14 +94,20 @@ After careful plays and consideration, I realized that i can purify at the shrin
 
 In the meantime, I worked on the sink() function that allows me to sink rlyeh and trigger the win condition. for now they are boolean, as I was focusing more on the visuals than the game logic for today. Next sunday I will probably move the sanity bar to the left, vertically, implement the intro dialogues, implement hallucination effects, and fix some logics here and there. I am done for today though. sorry for the dull journal entry i always forget to submit screenshots. nothing has changed much visually just to reassure you.
 
-![R'lyeh sinking](journal-images/rlyeh-sinking.png)
-
-![After the win](journal-images/rlyeh-sunk.png)
 
 I've implemented almost everything of this game today. The dialogues, the hallucinations, and the game over entries. I think I'm pretty proud of what I have achieved so far. 
 It took very long, but to reflect a bit on the way, I think I have achieved mostly what my initial intentions were. Obviously I've had to cut back here and there (inclucing the limitations of the shrine input) or the island shapes. 
 I am hoping that this game is an enjoyable experience for whoever played it, and I am extremely proud to make this as my first ever playable game. 
 Actually super grateful for everything I have learned so far, I can't wait to build other things using p5js. 
 
-Here are some of the screens 
+Here are some of the screens :
 
+![R'lyeh sinking](journal-images/rlyeh-sinking.png)
+
+![After the win](journal-images/rlyeh-sunk.png)
+
+![Final gameplay screen](journal-images/gameplay.png)
+
+![Intro dialogue](journal-images/intro-dialogue.png)
+
+![Win dialogue](journal-images/win-dialogue.png)
