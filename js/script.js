@@ -427,6 +427,7 @@ function placeSailors(){
     }
 }
 
+//places the fake sailors on the map
 function placeFakeSailors(){
     if (entity.sanity <300 && fakeSailors.length <10 && random() <0.02){
         fakeSailors.push({
@@ -439,7 +440,7 @@ function placeFakeSailors(){
 }
 
 //--------------------------------------------------------------------------------
-/**
+/*
  * Clock attempt (help)
  */
 function drawStarClock(alpha){
@@ -485,7 +486,7 @@ function drawStar(x,y,z){
 }
 
 //--------------------------------------------------------------------------
-/**
+/*
  * Draws darkness and gameover screen and win text
  */
 
@@ -508,38 +509,45 @@ function drawDarkness(){
     pop()
 
     if (t>=1){
-        //game over 
-        image (gameOver, width/2,height/3,gameOver.width/2,gameOver.height/2);
+        if (win()){
+            //ending
+            drawWin()
+        } else {
+            //game over
+            image (gameOver, width/2,height/3,gameOver.width/2,gameOver.height/2);
 
-        //text below, one second after the image
-        if (t >= 2){
-            push()
-            textFont(pixelFont)
-            textSize(24)
-            textAlign(CENTER, TOP)
-            fill('white')
-            noStroke()
-            if (entity.sanity <=0){
-                text (story.insane.join('\n'),width/2,height/3+140)
-            }else{
-                text(story.timeOut.join('\n'),width/2,height/3+140)
+            //text below, one second after the image
+            if (t >= 2){
+                push()
+                textFont(pixelFont)
+                textSize(24)
+                textAlign(CENTER, TOP)
+                fill('white')
+                noStroke()
+                if (entity.sanity <=0){
+                    text (story.insane.join('\n'),width/2,height/3+140)
+                }else{
+                    text(story.timeOut.join('\n'),width/2,height/3+140)
+                }
+                pop()
             }
-            pop()
         }
     }
 }
 function drawWin(){
     push()
     textFont(pixelFont)
-    textSize(24)
     textAlign(CENTER, CENTER)
     fill('white')
     noStroke()
-    text(story.win.join('\n'), width/2, height/2)
+    textSize(64)
+    text('UNTIL THE STARS ARE RIGHT AGAIN', width/2, height/3)
+    textSize(24)
+    text('That is not dead which can eternal lie,\nAnd with strange aeons even death may die.\n H.P Lovecraft', width/2, height/2)
     pop()
 }
 //-----------------------------------------------------------------------------------
-/**
+/*
  * Sanity bar functions and other functions on sanity
  */
 function drawBar(sanity, alpha){ 
@@ -573,7 +581,7 @@ function grab(sailors){
         }
     }
 }
-
+//move the grabbed sailor 
 function moveGrabbed(grabbed,flex=0.25){
     for (let i=1;i<grabbed.length;i++){ 
         grabbed[i].x = lerp(grabbed[i].x, grabbed[i-1].x,flex);
@@ -646,7 +654,10 @@ function drawDialogue(lines){
 }
 //next line 
 function keyPressed(){
-    if (win() && key === ENTER) dialogueLine++
+    if (win() && key === ENTER){
+        dialogueLine++
+        if (dialogueLine >= story.win.length && gameOverTime === null) gameOverTime = millis()
+    }
     if (introTime === null && key === ENTER){
         introTime = millis()
     }
