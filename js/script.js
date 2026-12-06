@@ -55,6 +55,7 @@ let grabbed = [entity]
 let rlyehAlpha = 255
 let fakeSailors = []
 let story;
+let dialogueLine = 0;
 //----------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -107,7 +108,7 @@ function draw() {
     moveGrabbed(grabbed)
 
     //sanity bar
-    drawBar(entity.sanity)
+    drawBar(entity.sanity, rlyehAlpha)
     sanityDrain()
 
     //sanity reset at shrine
@@ -116,19 +117,21 @@ function draw() {
     //sinking function and win, doesnt return anything yet
     sink()
     win()
-
+    if (win()){
+        drawDialogue(story.win)
+    }
     //clock
     if (drawStarClock(rlyehAlpha) && gameOverTime===null && !win()){
         gameOverTime = millis()
     }
 
     //sanity check 
-    if (entity.sanity <= 0 && gameOverTime === null){
+    if (entity.sanity <= 0 && gameOverTime === null && !win()){
         gameOverTime = millis()
     }
 
     //gameover darkness
-    if (gameOverTime !== null || entity.sanity <= 0){
+    if (gameOverTime !== null){
         drawDarkness();
     }
     
@@ -435,7 +438,7 @@ function drawStar(x,y,z){
 
 //--------------------------------------------------------------------------
 /**
- * Draws darkness and gameover screen.
+ * Draws darkness and gameover screen and win text
  */
 
 function drawDarkness(){
@@ -477,17 +480,27 @@ function drawDarkness(){
         }
     }
 }
-
+function drawWin(){
+    push()
+    textFont(pixelFont)
+    textSize(24)
+    textAlign(CENTER, CENTER)
+    fill('white')
+    noStroke()
+    text(story.win.join('\n'), width/2, height/2)
+    pop()
+}
 //-----------------------------------------------------------------------------------
 /**
  * Sanity bar functions and other functions on sanity
  */
-function drawBar(sanity){
+function drawBar(sanity, alpha){ 
     push()
     translate (width*0.02,height/2)
     rotate(-HALF_PI)
+    tint(255, alpha)
     image(sanityBar, 0,0,height/2,width*0.015)
-    fill('white')
+    fill(255,255,255,alpha)
     noStroke()
     rect(-height/4,-width/130,sanity/400*height*0.5,width*0.015)
     pop()
@@ -496,7 +509,7 @@ function sanityDrain(){
     let d = dist (entity.x,entity.y,width/2,height/2)
     let far = dist(0,0,width/2,height/2)
     let drain = 1-d/far
-    entity.sanity -=drain*0.5
+    entity.sanity = max(entity.sanity - drain*0.5,0)
 }
 
 //-----------------------------------------------------------------------------------
@@ -549,7 +562,6 @@ function reset(grabbed,shrines){
 function sink(){
     let CLOSE = dist(entity.x,entity.y, width/2,height/2)
     if ( (sailors.length===0) && (gameOverTime === null) && (CLOSE<100) && keyIsDown(ENTER) && entity.sanity!= 0){
-        console.log('true')
         return true;
     } 
 }
@@ -558,4 +570,30 @@ function win(){
     if (rlyehAlpha === 0){
         return true;
     }
+}
+
+//----------------------------------------------------------------------------
+/*
+* Draws dialogue 
+*/
+function drawDialogue(lines){
+    push()
+    //box
+    fill ('black')
+    stroke('white')
+    strokeWeight(2)
+    rect(width*0.1, height*0.75, width*0.8,height*0.18)
+
+    //text
+    textFont(pixelFont)
+    textSize(24)
+    textAlign(LEFT, TOP)
+    fill('white')
+    noStroke()
+    text(lines[min(dialogueLine, lines.length-1)], width*0.1 + 30, height*0.75 + 30)
+    pop()
+}
+//next line 
+function keyPressed(){
+    if (win() && key === ENTER) dialogueLine++
 }
