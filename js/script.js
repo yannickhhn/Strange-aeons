@@ -111,7 +111,7 @@ function draw() {
     win()
 
     //clock
-    if (drawStarClock(rlyehAlpha) && gameOverTime===null){
+    if (drawStarClock(rlyehAlpha) && gameOverTime===null && !win()){
         gameOverTime = millis()
     }
 
