@@ -100,7 +100,7 @@ function draw() {
 
     //sailors 
     drawSailors(sailors)
-    drawSailors(fakeSailors, 'darkred')
+    drawSailors(fakeSailors, [139,0,0,rlyehAlpha])
     placeFakeSailors()
 
     //grab sailors 
