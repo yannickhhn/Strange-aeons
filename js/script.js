@@ -48,6 +48,7 @@ let star1;
 let star2;
 let gameOver;
 let sanityBar;
+let ring;
 let pixelFont;
 let startTime = null;
 let gameOverTime = null;
@@ -74,6 +75,7 @@ async function setup() {
     star2 = await loadImage('./assets/images/star2.png')
     gameOver = await loadImage('./assets/images/game-over.png')
     sanityBar = await loadImage('./assets/images/sanity-bar.png')
+    ring = await loadImage('./assets/images/ring.png')
     pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
     story = await loadJSON('./data/story.json')
 
@@ -599,13 +601,16 @@ function drawDialogue(lines){
     strokeWeight(2)
     rect(width*0.1, height*0.75, width*0.8,height*0.18)
 
+    //ring
+    image(ring, width*0.1 + 30 + height*0.07, height*0.84, height*0.14, height*0.14)
+
     //text
     textFont(pixelFont)
     textSize(24)
-    textAlign(LEFT, TOP)
+    textAlign(LEFT, CENTER)
     fill('white')
     noStroke()
-    text(lines[min(dialogueLine, lines.length-1)], width*0.1 + 30, height*0.75 + 30)
+    text(lines[min(dialogueLine, lines.length-1)], width*0.1 + 60 + height*0.14, height*0.84)
     pop()
 }
 //next line 
