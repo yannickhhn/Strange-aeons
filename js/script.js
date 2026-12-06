@@ -54,6 +54,7 @@ let gameOverTime = null;
 let grabbed = [entity]
 let rlyehAlpha = 255
 let fakeSailors = []
+let story;
 //----------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -72,7 +73,9 @@ async function setup() {
     gameOver = await loadImage('./assets/images/game-over.png')
     sanityBar = await loadImage('./assets/images/sanity-bar.png')
     pixelFont = await loadFont('./assets/fonts/PixelifySans.ttf')
+    story = await loadJSON('./data/story.json')
     startTime = millis()
+
 }
 //----------------------------------------------------------------------------
 /**
@@ -116,6 +119,11 @@ function draw() {
 
     //clock
     if (drawStarClock(rlyehAlpha) && gameOverTime===null && !win()){
+        gameOverTime = millis()
+    }
+
+    //sanity check 
+    if (entity.sanity <= 0 && gameOverTime === null){
         gameOverTime = millis()
     }
 
@@ -460,8 +468,11 @@ function drawDarkness(){
             textAlign(CENTER, TOP)
             fill('white')
             noStroke()
-            text("The stars aligned before you reached R'lyeh.\nThe sailors still remember his call, and Cthulhu has risen.",
-                width/2, height/3 + 140)
+            if (entity.sanity <=0){
+                text (story.insane.join('\n'),width/2,height/3+140)
+            }else{
+                text(story.timeOut.join('\n'),width/2,height/3+140)
+            }
             pop()
         }
     }
