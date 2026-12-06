@@ -53,6 +53,7 @@ let startTime;
 let gameOverTime = null;
 let grabbed = [entity]
 let rlyehAlpha = 255
+let fakeSailors = []
 //----------------------------------------------------------------------------------
 /**
  * Creates the canvas and sets up the game.
@@ -94,7 +95,9 @@ function draw() {
     drawShrine(rlyehAlpha)
 
     //sailors 
-    drawSailors()
+    drawSailors(sailors)
+    drawSailors(fakeSailors, 'darkred')
+    placeFakeSailors()
 
     //grab sailors 
     grab(sailors)
@@ -102,6 +105,7 @@ function draw() {
 
     //sanity bar
     drawBar(entity.sanity)
+    sanityDrain()
 
     //sanity reset at shrine
     reset(grabbed,shrines)
@@ -131,6 +135,8 @@ function draw() {
 function drawEntity(){
     fill('black')
     noStroke()
+    //shrinks with sanity
+    entity.size = 10+30 *(entity.sanity/400)
     circle(entity.x,entity.y,entity.size,entity.size)
 }
 //moves the entity with the keyboard
@@ -155,6 +161,7 @@ function moveEntity(x,y){
 
     entity.x = constrain(entity.x, entity.size / 2, width - entity.size / 2);
     entity.y = constrain(entity.y, entity.size / 2, height - entity.size / 2);
+
 }
 
 /*-----------------------------------------------------------------------------------
@@ -194,6 +201,7 @@ function starsBg(){
     for (let i=0; i<400; i++) {
         circle(random(width),random(height),2)
     }
+    randomSeed(millis())
 }
 //function for R'lyeh and cthulu 
 function rlyeh(alpha){
@@ -312,19 +320,19 @@ function placeShrines(){
  * Sailors functions 
  */
 //draws sailor 
-function drawSailors(){
-    for ( let s of sailors){
+function drawSailors(array, col = 'red'){
+    for ( let s of array){
         s.angle += 0.05;
         let pulse = sin(s.angle);
 
         //middle circle
         noStroke()
-        fill('red')
+        fill(col)
         circle(s.x,s.y,s.size);
 
         //ring
         noFill()
-        stroke('red')
+        stroke(col)
         strokeWeight(1)
         let ringSize = s.size + 10 + pulse*6;
         circle(s.x,s.y,ringSize);
@@ -357,6 +365,17 @@ function placeSailors(){
         }
 
         sailors.push(s);
+    }
+}
+
+function placeFakeSailors(){
+    if (entity.sanity <300 && fakeSailors.length <10 && random() <0.05){
+        fakeSailors.push({
+            x: random(50,width-50),
+            y: random (50,height -50),
+            size : random(8,20),
+            angle : random(TWO_PI)
+        })
     }
 }
 
@@ -450,17 +469,23 @@ function drawDarkness(){
 
 //-----------------------------------------------------------------------------------
 /**
- * Sanity bar functions 
+ * Sanity bar functions and other functions on sanity
  */
 function drawBar(sanity){
     push()
-    translate (30,height/2)
+    translate (width*0.02,height/2)
     rotate(-HALF_PI)
-    image(sanityBar, 0,0,400,40)
+    image(sanityBar, 0,0,height/2,width*0.015)
     fill('white')
     noStroke()
-    rect(-200,-20,sanity,40)
+    rect(-height/4,-width*130,sanity/400*height*0.5,width*0.015)
     pop()
+}
+function sanityDrain(){
+    let d = dist (entity.x,entity.y,width/2,height/2)
+    let far = dist(0,0,width/2,height/2)
+    let drain = 1-d/far
+    entity.sanity -=drain*0.5
 }
 
 //-----------------------------------------------------------------------------------
@@ -500,6 +525,7 @@ function reset(grabbed,shrines){
             }
             grabbed.length = 1;
             entity.sanity = 400;
+            fakeSailors =[]
         }
     }
     
