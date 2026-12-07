@@ -4,6 +4,8 @@
 
 Author: Yannick Hantaniaina
 
+[Play Strange Aeons](https://yannickhhn.github.io/Strange-aeons/)
+
 > "That is not dead which can eternal lie,
 > And with strange aeons even death may die."
 
