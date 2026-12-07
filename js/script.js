@@ -421,6 +421,11 @@ function placeSailors() {
         if (s.x < 150 && abs(s.y - height / 2) < 250) {
             continue;
         }
+        
+        //not too close to the entity
+        if (dist(s.x, s.y, entity.x, entity.y) < 100) {
+            continue;
+        }
 
         sailors.push(s);
     }
@@ -588,7 +593,7 @@ function moveGrabbed(grabbed, flex = 0.25) {
     for (let i = 1; i < grabbed.length; i++) {
         grabbed[i].x = lerp(grabbed[i].x, grabbed[i - 1].x, flex);
         grabbed[i].y = lerp(grabbed[i].y, grabbed[i - 1].y, flex);
-        entity.sanity -= grabbed[i].sanityfactor;
+        entity.sanity -= grabbed[i].sanityFactor;
         entity.sanity = max(entity.sanity, 0);
     }
 }
